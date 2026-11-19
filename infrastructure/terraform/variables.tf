@@ -39,4 +39,34 @@ variable "nodes" {
     memory   = number
     role     = string
   }))
+
+  validation {
+    condition = alltrue([
+      for node in var.nodes :
+      contains(["controlplane", "worker"], node.role)
+    ])
+    error_message = "Node role must be either controlplane or worker."
+  }
+
+  validation {
+    condition = length([
+      for node in var.nodes : node
+      if node.role == "controlplane"
+    ]) >= 1
+    error_message = "At least one control-plane node is required."
+  }
+
+  validation {
+    condition = length(distinct([
+      for node in var.nodes : node.hostname
+    ])) == length(var.nodes)
+    error_message = "Node hostnames must be unique."
+  }
+
+  validation {
+    condition = length(distinct([
+      for node in var.nodes : node.ip
+    ])) == length(var.nodes)
+    error_message = "Node IP addresses must be unique."
+  }
 }

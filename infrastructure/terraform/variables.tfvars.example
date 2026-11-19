@@ -1,0 +1,32 @@
+username               = "root@pam"
+password               = "password"
+talos_version          = "1.14.5"
+kubernetes_version     = "1.37.1"
+cluster_name           = "cluster-name"
+talos_image_factory_id = "image id"
+endpoint               = "https://10.1.1.10:8006"
+node_name              = "pve"
+
+nodes = [
+  {
+    hostname = "talos-cp1"
+    ip       = "10.1.1.11"
+    cores    = 2
+    memory   = 8 * 1024,
+    role     = "controlplane"
+  },
+  {
+    hostname = "talos-w1"
+    ip       = "10.1.1.12"
+    cores    = 2
+    memory   = 8 * 1024,
+    role     = "worker"
+  },
+  {
+    hostname = "talos-w2"
+    ip       = "10.1.1.13"
+    cores    = 2
+    memory   = 8 * 1024,
+    role     = "worker"
+  }
+]
