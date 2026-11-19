@@ -19,6 +19,14 @@ variable "password" {
   sensitive = true
 }
 
+variable "endpoint" {
+  type = string
+}
+
+variable "node_name" {
+  type = string
+}
+
 variable "talos_version" {
   type = string
 }
@@ -27,11 +35,11 @@ variable "talos_image_factory_id" {
   type = string
 }
 
-variable "endpoint" {
+variable "kubernetes_version" {
   type = string
 }
 
-variable "node_name" {
+variable "cluster_name" {
   type = string
 }
 
@@ -104,4 +112,52 @@ resource "proxmox_virtual_environment_vm" "talos" {
   operating_system {
     type = "l26"
   }
+}
+
+resource "talos_machine_secrets" "machine_secrets" {
+  talos_version = "v${var.talos_version}"
+}
+
+locals {
+  node_ips         = [for node in var.nodes : node.ip]
+  primary_control_node_ip = local.node_ips[0]
+  install_image    = "factory.talos.dev/installer/${var.talos_image_factory_id}:v${var.talos_version}"
+}
+
+data "talos_client_configuration" "client_config" {
+  cluster_name         = var.cluster_name
+  client_configuration = talos_machine_secrets.machine_secrets.client_configuration
+  endpoints            = local.node_ips
+  nodes                = local.node_ips
+}
+
+data "talos_machine_configuration" "control_machine_config" {
+  cluster_name       = var.cluster_name
+  cluster_endpoint   = local.primary_control_node_ip
+  machine_type       = "controlplane"
+  machine_secrets    = talos_machine_secrets.machine_secrets.machine_secrets
+  kubernetes_version = "v${var.kubernetes_version}"
+  talos_version      = "v${var.talos_version}"
+
+  config_patches = [
+    yamlencode({
+      machine = {
+        install = {
+          disk  = "/dev/vda" # virtio0 disk
+          image = local.install_image
+        }
+        cluster = {
+          allowSchedulingOnControlPlanes = true
+        }
+      }
+    })
+  ]
+}
+
+resource "talos_machine_configuration_apply" "control_machine_config_apply" {
+  for_each                    = { for node in var.nodes : node.hostname => node }
+  depends_on                  = [proxmox_virtual_environment_vm.talos]
+  client_configuration        = talos_machine_secrets.machine_secrets.client_configuration
+  machine_configuration_input = data.talos_machine_configuration.control_machine_config.machine_configuration
+  node                        = each.value.ip
 }
