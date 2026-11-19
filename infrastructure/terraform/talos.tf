@@ -28,11 +28,21 @@ variable "talos_image_factory_id" {
 }
 
 variable "endpoint" {
-    type = string
+  type = string
 }
 
 variable "node_name" {
-    type = string
+  type = string
+}
+
+variable "nodes" {
+  description = "List of nodes and their configurations."
+  type = list(object({
+    hostname = string
+    ip       = string
+    cores    = number
+    memory   = number
+  }))
 }
 
 provider "proxmox" {
@@ -53,7 +63,8 @@ resource "proxmox_download_file" "talos_image" {
 }
 
 resource "proxmox_virtual_environment_vm" "talos" {
-  name            = "talos-cp1"
+  for_each        = { for node in var.nodes : node.hostname => node }
+  name            = each.key
   tags            = ["terraform", "talos"]
   node_name       = var.node_name
   on_boot         = true
@@ -74,18 +85,18 @@ resource "proxmox_virtual_environment_vm" "talos" {
     datastore_id = "local-lvm"
     ip_config {
       ipv4 {
-        address = "192.168.1.11/24"
+        address = "${each.value.ip}/24"
         gateway = "192.168.1.1"
       }
     }
   }
   cpu {
-    cores = 2
+    cores = each.value.cores
     type  = "x86-64-v2-AES"
   }
   memory {
-    dedicated = 8 * 1024
-    floating  = 8 * 1024
+    dedicated = each.value.memory
+    floating  = each.value.memory
   }
   network_device {
     bridge = "vmbr0"
