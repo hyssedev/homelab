@@ -28,10 +28,18 @@ locals {
     }
   })
 
-  # Control plane config
+  # Control plane config, disables default CNI and kube-proxy
   controlplane_config_patch = yamlencode({
     cluster = {
-      allowSchedulingOnControlPlanes = true
+      allowSchedulingOnControlPlanes = true,
+      network = {
+        cni = {
+          name = "none"
+        }
+      },
+      proxy = {
+        disabled = true
+      }
     }
   })
 }
