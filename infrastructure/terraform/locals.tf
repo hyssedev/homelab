@@ -19,27 +19,39 @@ locals {
   # Talos installation
   install_image = "factory.talos.dev/installer/${var.talos_image_factory_id}:v${var.talos_version}"
 
+  # All nodes wide config, disables default CNI and kube-proxy, enables kubePrism
   install_config_patch = yamlencode({
     machine = {
       install = {
         disk  = "/dev/vda"
         image = local.install_image
       }
-    }
-  })
 
-  # Control plane config, disables default CNI and kube-proxy
-  controlplane_config_patch = yamlencode({
+      features = {
+        kubePrism = {
+          enabled = true
+          port    = 7445
+        }
+      }
+    }
+
     cluster = {
-      allowSchedulingOnControlPlanes = true,
       network = {
         cni = {
           name = "none"
         }
-      },
+      }
+
       proxy = {
         disabled = true
       }
+    }
+  })
+
+  # Control plane config, allow scheduling on control planes
+  controlplane_config_patch = yamlencode({
+    cluster = {
+      allowSchedulingOnControlPlanes = true
     }
   })
 }
