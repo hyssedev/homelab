@@ -29,3 +29,19 @@ securityContext:
       - NET_ADMIN
       - SYS_ADMIN
       - SYS_RESOURCE
+
+hubble:
+  enabled: true
+  relay:
+    enabled: true
+  ui:
+    enabled: true
+
+l2announcements:
+  enabled: true
+
+devices:
+  - eth0
+
+gatewayAPI:
+  enabled: true

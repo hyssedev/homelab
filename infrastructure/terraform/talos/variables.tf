@@ -1,33 +1,41 @@
 variable "username" {
-  type = string
+  description = "Username for Proxmox login."
+  type        = string
 }
 variable "password" {
-  type      = string
-  sensitive = true
+  description = "Password for Proxmox login."
+  type        = string
+  sensitive   = true
 }
 
 variable "endpoint" {
-  type = string
+  description = "Promxox VE endpoint."
+  type        = string
 }
 
 variable "node_name" {
-  type = string
+  description = "Node name to install Talos VMs on."
+  type        = string
 }
 
 variable "talos_version" {
-  type = string
+  description = "Talos version to use."
+  type        = string
 }
 
 variable "talos_image_factory_id" {
-  type = string
+  description = "Talos Image Factory ID."
+  type        = string
 }
 
 variable "kubernetes_version" {
-  type = string
+  description = "Kubernetes version."
+  type        = string
 }
 
 variable "cluster_name" {
-  type = string
+  description = "Cluster name."
+  type        = string
 }
 
 variable "nodes" {

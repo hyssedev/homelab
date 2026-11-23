@@ -7,7 +7,7 @@ resource "helm_release" "cilium" {
   version = var.cilium_version
 
   values = [
-    file("${path.module}/values.yaml")
+    file("${path.module}/config/values.yaml")
   ]
 
   wait            = true
