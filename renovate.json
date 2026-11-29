@@ -6,7 +6,7 @@
   ],
   "timezone": "Europe/Bucharest",
   "labels": ["dependencies"],
-  "dependencyDashboard": true,
+  "dependencyDashboard": false,
   "prConcurrentLimit": 5,
   "rangeStrategy": "bump",
   "kubernetes": {
