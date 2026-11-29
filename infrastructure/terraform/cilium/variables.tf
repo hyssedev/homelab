@@ -3,3 +3,9 @@ variable "cilium_version" {
   type        = string
   default     = "1.18.3"
 }
+
+variable "kubeconfig_path" {
+  description = "Path to kubeconfig."
+  type        = string
+  default     = "~/.kube/config"
+}

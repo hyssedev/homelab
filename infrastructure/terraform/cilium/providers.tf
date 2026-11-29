@@ -9,6 +9,6 @@ terraform {
 
 provider "helm" {
   kubernetes = {
-    config_path = pathexpand("~/.kube/config")
+    config_path = pathexpand(var.kubeconfig_path)
   }
 }
