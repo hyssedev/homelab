@@ -4,7 +4,9 @@
     "config:recommended"
   ],
   "timezone": "Europe/Bucharest",
-  "labels": ["dependencies"],
+  "labels": [
+    "dependencies"
+  ],
   "dependencyDashboard": false,
   "prConcurrentLimit": 5,
   "rangeStrategy": "bump",
@@ -16,6 +18,11 @@
   "helm-values": {
     "fileMatch": [
       "clusters/.+\\.yaml$"
+    ]
+  },
+  "flux": {
+    "managerFilePatterns": [
+      "/^clusters\\/.*\\.yaml$/"
     ]
   }
 }
