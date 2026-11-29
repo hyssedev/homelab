@@ -20,3 +20,4 @@ spec:
 
     args:
       - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
+      - --kubelet-insecure-tls
