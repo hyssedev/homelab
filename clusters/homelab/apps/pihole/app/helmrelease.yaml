@@ -27,22 +27,27 @@ spec:
       customDnsEntries:
         - address=/internal.chrs.ro/192.168.1.20
 
+    DNS1: 1.1.1.1
+    DNS2: 1.0.0.1
+
     podDnsConfig:
       enabled: true
       policy: "None"
       nameservers:
-      - 127.0.0.1
-      - 1.1.1.1
-    
+        - 127.0.0.1
+        - 1.1.1.1
+
+    virtualHost: dns.internal.chrs.ro
+
     route:
       enabled: true
-      hostnames: 
+      hostnames:
         - dns.internal.chrs.ro
       parentRefs:
         - name: cilium-gateway
           namespace: kube-system
           sectionName: http
-    
+
     serviceDns:
       type: LoadBalancer
       annotations:
