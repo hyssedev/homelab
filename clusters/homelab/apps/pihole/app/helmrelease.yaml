@@ -25,7 +25,7 @@ spec:
 
     dnsmasq:
       customDnsEntries:
-        - address=/home.arpa/192.168.1.20
+        - address=/internal.chrs.ro/192.168.1.20
 
     podDnsConfig:
       enabled: true
@@ -37,7 +37,7 @@ spec:
     route:
       enabled: true
       hostnames: 
-        - dns.home.arpa
+        - dns.internal.chrs.ro
       parentRefs:
         - name: cilium-gateway
           namespace: kube-system
