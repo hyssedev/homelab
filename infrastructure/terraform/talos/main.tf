@@ -1,6 +1,6 @@
 resource "proxmox_download_file" "talos_image" {
   content_type            = "iso"
-  datastore_id            = "local"
+  datastore_id            = var.iso_datastore_id
   node_name               = var.node_name
   url                     = "https://factory.talos.dev/image/${var.talos_image_factory_id}/${var.talos_version}/nocloud-amd64.raw.xz"
   decompression_algorithm = "zst"
@@ -20,7 +20,7 @@ resource "proxmox_virtual_environment_vm" "talos" {
     enabled = true
   }
   disk {
-    datastore_id = "tank"
+    datastore_id = var.vm_datastore_id
     file_id      = proxmox_download_file.talos_image.id
     interface    = "virtio0"
     iothread     = true
@@ -28,11 +28,11 @@ resource "proxmox_virtual_environment_vm" "talos" {
     size         = 20
   }
   initialization {
-    datastore_id = "local-lvm"
+    datastore_id = var.init_datastore_id
     ip_config {
       ipv4 {
-        address = "${each.value.ip}/24"
-        gateway = "192.168.1.1"
+        address = "${each.value.ip}/${var.subnet_mask}"
+        gateway = var.gateway
       }
     }
   }
@@ -45,7 +45,7 @@ resource "proxmox_virtual_environment_vm" "talos" {
     floating  = each.value.memory
   }
   network_device {
-    bridge = "vmbr0"
+    bridge = var.network_bridge
   }
   operating_system {
     type = "l26"
