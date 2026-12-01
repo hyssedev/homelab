@@ -47,3 +47,18 @@ spec:
       type: LoadBalancer
       annotations:
         io.cilium/lb-ipam-ips: 192.168.1.21
+
+    # stevejenkins/pi-hole-lists
+    adlists:
+      - https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.txt
+      - https://raw.githubusercontent.com/RPiList/specials/master/Blocklisten/malware
+      - https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/gambling.txt
+      - https://raw.githubusercontent.com/RPiList/specials/master/Blocklisten/easylist
+      - https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.plus.txt
+      - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+      - https://big.oisd.nl
+      - https://threatfox-api.abuse.ch/v2/files/exports/xxxxxxx/hostfile.txt
+      - https://hostfiles.frogeye.fr/firstparty-trackers-hosts.txt
+
+    allowed:
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/whitelist-referral-native.txt
