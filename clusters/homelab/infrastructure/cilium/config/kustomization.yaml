@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - ./ciliumloadbalancerippool.yaml
   - ./ciliuml2announcementpolicy.yaml
+  - ./gateway.yaml
