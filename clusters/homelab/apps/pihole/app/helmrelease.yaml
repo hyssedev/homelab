@@ -1,0 +1,49 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: pihole
+  namespace: flux-system
+spec:
+  interval: 30m
+  releaseName: pihole
+  targetNamespace: pihole
+  install:
+    createNamespace: true
+  chart:
+    spec:
+      chart: pihole
+      version: "2.39.0"
+      sourceRef:
+        kind: HelmRepository
+        name: pihole
+        namespace: flux-system
+      interval: 1h
+  values:
+    admin:
+      enabled: true
+      password: change-me
+
+    dnsmasq:
+      customDnsEntries:
+        - address=/home.arpa/192.168.1.20
+
+    podDnsConfig:
+      enabled: true
+      policy: "None"
+      nameservers:
+      - 127.0.0.1
+      - 1.1.1.1
+    
+    route:
+      enabled: true
+      hostnames: 
+        - dns.home.arpa
+      parentRefs:
+        - name: cilium-gateway
+          namespace: kube-system
+          sectionName: http
+    
+    serviceDns:
+      type: LoadBalancer
+      annotations:
+        io.cilium/lb-ipam-ips: 192.168.1.21
