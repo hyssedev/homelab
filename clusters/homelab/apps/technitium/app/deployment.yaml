@@ -12,5 +12,14 @@ spec:
         app: technitium
     spec:
       containers:
-      - name: technitium
-        image: technitium/dns-server:15.6.2
+        - name: technitium
+          image: technitium/dns-server:15.6.2
+          ports:
+            - name: dns-udp
+              port: 53
+              targetPort: 53
+              protocol: UDP
+            - name: dns-tcp
+              port: 53
+              targetPort: 53
+              protocol: TCP
