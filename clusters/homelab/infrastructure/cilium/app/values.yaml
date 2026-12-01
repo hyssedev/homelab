@@ -45,3 +45,5 @@ devices:
 
 gatewayAPI:
   enabled: true
+  gatewayClass:
+    create: true
