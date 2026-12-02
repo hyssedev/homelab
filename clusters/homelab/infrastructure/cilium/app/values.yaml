@@ -41,7 +41,9 @@ l2announcements:
   enabled: true
 
 devices:
-  - eth0
+  - eth+
+  - ens+
+  - enp+
 
 gatewayAPI:
   enabled: true

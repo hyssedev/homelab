@@ -4,6 +4,8 @@ metadata:
   name: homelab-l2
 spec:
   interfaces:
-    - eth0
+    - ^eth.*
+    - ^ens.*
+    - ^enp.*
   externalIPs: true
   loadBalancerIPs: true
