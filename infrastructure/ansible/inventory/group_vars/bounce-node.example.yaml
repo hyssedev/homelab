@@ -1,0 +1,3 @@
+# Bootstrap
+admin_user: someadmin
+ssh_public_key_file: /path/to/public/key.pub
