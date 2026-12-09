@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dynacat
+  namespace: dynacat
+spec:
+  selector:
+    matchLabels:
+      app: dynacat
+  template:
+    metadata:
+      labels:
+        app: dynacat
+    spec:
+      containers:
+        - name: dynacat
+          image: panonim/dynacat:3.0.4
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config
+              mountPath: /app/config
+      volumes:
+        - name: config
+          configMap:
+            name: dynacat-config

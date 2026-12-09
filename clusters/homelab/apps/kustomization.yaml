@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - ./pihole/ks.yaml
   - ./kube-prometheus-stack/ks.yaml
+  - ./dynacat/ks.yaml
