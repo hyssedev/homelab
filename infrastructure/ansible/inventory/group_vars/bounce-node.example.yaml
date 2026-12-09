@@ -1,3 +1,11 @@
 # Bootstrap
+ansible_user: someadmin
 admin_user: someadmin
 ssh_public_key_file: /path/to/public/key.pub
+
+# Hardening
+timezone: Europe/Bucharest
+ssh_port: 55555
+packages:
+  - fail2ban
+  - ufw
