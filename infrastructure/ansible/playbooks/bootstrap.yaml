@@ -4,6 +4,7 @@
   gather_facts: false
   vars:
     ansible_user: root
+    ansible_port: 22
   tasks:
     - name: Install SSH public key for root
       ansible.posix.authorized_key:
@@ -16,6 +17,7 @@
   gather_facts: false
   vars:
     ansible_user: root
+    ansible_port: 22
   tasks:
     - name: Create the admin user
       ansible.builtin.user:

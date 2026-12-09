@@ -3,6 +3,8 @@
   hosts: bounce-node
   gather_facts: false
   become: true
+  vars:
+    ansible_port: 22
   tasks:
     - name: Update apt cache and upgrade packages
       ansible.builtin.apt:

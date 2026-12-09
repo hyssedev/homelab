@@ -6,6 +6,8 @@ ssh_public_key_file: /path/to/public/key.pub
 # Hardening
 timezone: Europe/Bucharest
 ssh_port: 55555
+ansible_port: "{{ ssh_port }}"
 packages:
   - fail2ban
   - ufw
+wireguard_port: 51820
