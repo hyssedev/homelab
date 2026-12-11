@@ -10,6 +10,9 @@
   "dependencyDashboard": false,
   "prConcurrentLimit": 5,
   "rangeStrategy": "bump",
+  "ignorePaths": [
+    "clusters/**/flux-system/**"
+  ],
   "kubernetes": {
     "fileMatch": [
       "clusters/.+\\.yaml$"
@@ -18,11 +21,6 @@
   "helm-values": {
     "fileMatch": [
       "clusters/.+\\.yaml$"
-    ]
-  },
-  "flux": {
-    "managerFilePatterns": [
-      "/^clusters\\/.*\\.yaml$/"
     ]
   }
 }
