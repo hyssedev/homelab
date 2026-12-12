@@ -54,6 +54,10 @@ spec:
         key: encryption-key
       setupToken: "env.BIFROST_SETUP_TOKEN"
 
+      framework:
+        pricing:
+          liveModelsSyncInterval: 60
+
       governance:
         authConfig:
           isEnabled: true
