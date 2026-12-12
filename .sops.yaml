@@ -1,0 +1,4 @@
+creation_rules:
+  - path_regex: \.ya?ml$
+    age: age15cx3xc6hqfn2qrn589r4cfmspfdjjecy64yhsdfxmel4pl38a3wshr5juz
+    encrypted_regex: ^(data|stringData|email)$
