@@ -15,3 +15,9 @@ variable "branch" {
   type        = string
   default     = "main"
 }
+
+variable "sops_age_key_path" {
+  description = "Path to the SOPS age private key file."
+  type        = string
+  default     = "~/.config/sops/age/keys.txt"
+}
