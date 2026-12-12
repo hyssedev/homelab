@@ -1,0 +1,31 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+    name: letsencrypt-cloudflare
+spec:
+    acme:
+        server: https://acme-v02.api.letsencrypt.org/directory
+        email: ENC[AES256_GCM,data:zIpq43gomMGIiKlMXXP/MFRi,iv:Ich1qfKs8drtZ4uwvKNthTd6gE4pxwmwcuZTpvrX334=,tag:iT007SRy+RrMa6g02OYUyQ==,type:str]
+        privateKeySecretRef:
+            name: letsencrypt-account-key
+        solvers:
+            - dns01:
+                cloudflare:
+                    apiTokenSecretRef:
+                        name: cloudflare-api-token-secret
+                        key: api-token
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSByN3NUK2V2SlVvUXRsdFZP
+            cXRpY1RwVHJHTCtqUy9kbmZrLy9tMXJCd3dvCnhJZWdvODhlZDdIZ21pRTVFYzRo
+            ZGVrZnFyWmdrUDk5QWFtZ2hvU29DdG8KLS0tIE1xR2kxRHluNitMRGJiTTFFSFJp
+            Zzc2cUhuM1poYkVUakFrb1R1NTBYMGMK0paKs3EKHQ1uaV2N2yEhs1Ceo8Ti6MYU
+            71a2LvAYUNlF1aq7kGRi/6e7SjxOZTmWnqffjon6t3q8CimB0ajiCA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age15cx3xc6hqfn2qrn589r4cfmspfdjjecy64yhsdfxmel4pl38a3wshr5juz
+    encrypted_regex: ^(data|stringData|email)$
+    lastmodified: "2026-12-12T12:53:03Z"
+    mac: ENC[AES256_GCM,data:QtyZQwZwEBjJXF8MmYQKkuQnNf4omY6toLsnbLiXwARt/CInPaXq1cMvN00MSJbPJYbmFukSo5H7YNJzOFJ3vWpOpQq17krBnyxbal3g4s79DsWJ2lGnLkGxzEipHQasTTkmFMMLgqwyX3m8aYa/Fse7m5H07+3Vu+yNu8JUbD4=,iv:pk+Xa3FwlqGXHqZOvpaJgiisY49VVSy0fK0J8LFe0Lg=,tag:xPt+Ph8HiAfPqraYgu5pyw==,type:str]
+    version: 3.13.3

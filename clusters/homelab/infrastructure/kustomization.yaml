@@ -6,3 +6,5 @@ resources:
   - ./cilium/ks.yaml
   - ./cilium/config-ks.yaml
   - ./metrics-server/ks.yaml
+  - ./cert-manager/ks.yaml
+  - ./cert-manager/config-ks.yaml

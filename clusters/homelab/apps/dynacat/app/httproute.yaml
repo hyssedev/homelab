@@ -8,6 +8,9 @@ spec:
     - name: cilium-gateway
       namespace: kube-system
       sectionName: http
+    - name: cilium-gateway
+      namespace: kube-system
+      sectionName: https
   hostnames:
     - dashboard.internal.chrs.ro
   rules:

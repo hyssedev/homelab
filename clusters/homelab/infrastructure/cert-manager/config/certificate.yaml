@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: internal-chrs-ro
+  namespace: kube-system
+spec:
+  secretName: internal-chrs-ro-tls
+  dnsNames:
+    - "*.internal.chrs.ro"
+  issuerRef:
+    name: letsencrypt-cloudflare
+    kind: ClusterIssuer
