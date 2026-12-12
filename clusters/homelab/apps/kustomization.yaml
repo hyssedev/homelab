@@ -6,3 +6,4 @@ resources:
   - ./kube-prometheus-stack/ks.yaml
   - ./dynacat/ks.yaml
   - ./tailscale/ks.yaml
+  - ./bifrost/ks.yaml
