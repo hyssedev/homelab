@@ -47,6 +47,9 @@ spec:
         - name: cilium-gateway
           namespace: kube-system
           sectionName: http
+        - name: cilium-gateway
+          namespace: kube-system
+          sectionName: https
 
     serviceDns:
       type: LoadBalancer
