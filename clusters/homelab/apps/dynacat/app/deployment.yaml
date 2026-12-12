@@ -12,9 +12,19 @@ spec:
       labels:
         app: dynacat
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: dynacat
           image: panonim/dynacat:3.0.4
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           ports:
             - containerPort: 8080
           volumeMounts:
