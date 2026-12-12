@@ -9,7 +9,7 @@ resource "kubernetes_secret_v1" "sops_age" {
   }
 
   data = {
-    "age.agekey" = base64encode(file(pathexpand(var.sops_age_key_path)))
+    "age.agekey" = file(pathexpand(var.sops_age_key_path))
   }
 
   depends_on = [flux_bootstrap_git.this]
