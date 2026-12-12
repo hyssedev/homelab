@@ -68,6 +68,10 @@ spec:
             name: "OpenCode"
             value: "env.BIFROST_OPENCODE_VK"
             allow_all_providers: true
+            provider_configs:
+              - provider: "deepseek"
+                allowed_models: ["deepseek-v4-pro", "deepseek-flash"]
+                key_ids: ["*"]
 
       providerSecrets:
         deepseek:
@@ -81,3 +85,4 @@ spec:
             - name: primary
               value: "env.DEEPSEEK_API_KEY"
               weight: 1
+              models: ["deepseek-v4-pro", "deepseek-flash"]
