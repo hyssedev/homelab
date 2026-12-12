@@ -135,7 +135,6 @@
         mode: "0644"
       notify: Restart fail2ban
 
-    # Will bind ssh to wireguard interface, so it's only accessible through the VPN, this is optional.
     - name: Enable and start fail2ban
       ansible.builtin.service:
         name: fail2ban
@@ -148,10 +147,10 @@
         port: "{{ ssh_port }}"
         proto: tcp
 
-    - name: Allow WireGuard through ufw
+    - name: Allow Newt through ufw
       community.general.ufw:
         rule: allow
-        port: "{{ wireguard_port }}"
+        port: "{{ pangolin_newt_port }}"
         proto: udp
 
     - name: Allow HTTP through ufw

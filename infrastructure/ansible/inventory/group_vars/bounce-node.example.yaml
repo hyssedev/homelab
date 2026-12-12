@@ -10,4 +10,5 @@ ansible_port: "{{ ssh_port }}"
 packages:
   - fail2ban
   - ufw
-wireguard_port: 51820
+
+# Pangolin config lives in group_vars/all/pangolin.yaml
