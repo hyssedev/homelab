@@ -15,6 +15,8 @@ spec:
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
       containers:
@@ -30,7 +32,11 @@ spec:
           volumeMounts:
             - name: config
               mountPath: /app/config
+            - name: assets
+              mountPath: /app/assets
       volumes:
         - name: config
           configMap:
             name: dynacat-config
+        - name: assets
+          emptyDir: {}
