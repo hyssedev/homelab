@@ -38,3 +38,16 @@ spec:
         name: bifrost-secrets
         key: encryption-key
       setupToken: "env.BIFROST_SETUP_TOKEN"
+
+      providerSecrets:
+        deepseek:
+          existingSecret: bifrost-secrets
+          key: deepseek-api-key
+          envVar: DEEPSEEK_API_KEY
+
+      providers:
+        deepseek:
+          keys:
+            - name: primary
+              value: "env.DEEPSEEK_API_KEY"
+              weight: 1
