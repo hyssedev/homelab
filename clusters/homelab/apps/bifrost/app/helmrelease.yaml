@@ -32,12 +32,24 @@ spec:
           secretKeyRef:
             name: bifrost-secrets
             key: setup-token
+      - name: BIFROST_OPENCODE_VK
+        valueFrom:
+          secretKeyRef:
+            name: bifrost-secrets
+            key: opencode-vk
 
     bifrost:
       encryptionKeySecret:
         name: bifrost-secrets
         key: encryption-key
       setupToken: "env.BIFROST_SETUP_TOKEN"
+
+      governance:
+        virtualKeys:
+          - id: "vk-opencode"
+            name: "OpenCode"
+            value: "env.BIFROST_OPENCODE_VK"
+            allow_all_providers: true
 
       providerSecrets:
         deepseek:
