@@ -4,6 +4,3 @@
 *.tfstate.*
 *.tfvars
 *.lock.hcl
-
-bounce-node.yaml
-hosts.yaml

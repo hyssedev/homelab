@@ -1,9 +1,4 @@
 creation_rules:
-  # Ansible Pangolin secrets
-  - path_regex: secrets\.sops\.ya?ml$
-    age: age15cx3xc6hqfn2qrn589r4cfmspfdjjecy64yhsdfxmel4pl38a3wshr5juz
-    encrypted_regex: ^(pangolin_server_secret|letsencrypt_email)$
-  # Kubernetes Secrets
   - path_regex: \.ya?ml$
     age: age15cx3xc6hqfn2qrn589r4cfmspfdjjecy64yhsdfxmel4pl38a3wshr5juz
     encrypted_regex: ^(data|stringData|email)$
