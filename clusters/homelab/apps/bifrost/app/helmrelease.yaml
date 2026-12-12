@@ -37,6 +37,16 @@ spec:
           secretKeyRef:
             name: bifrost-secrets
             key: opencode-vk
+      - name: BIFROST_ADMIN_USERNAME
+        valueFrom:
+          secretKeyRef:
+            name: bifrost-secrets
+            key: admin-username
+      - name: BIFROST_ADMIN_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: bifrost-secrets
+            key: admin-password
 
     bifrost:
       encryptionKeySecret:
@@ -45,6 +55,10 @@ spec:
       setupToken: "env.BIFROST_SETUP_TOKEN"
 
       governance:
+        authConfig:
+          isEnabled: true
+          adminUsername: "env.BIFROST_ADMIN_USERNAME"
+          adminPassword: "env.BIFROST_ADMIN_PASSWORD"
         virtualKeys:
           - id: "vk-opencode"
             name: "OpenCode"
