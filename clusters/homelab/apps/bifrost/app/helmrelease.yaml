@@ -76,7 +76,7 @@ spec:
                 allowed_models: ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]
                 key_ids: ["*"]
 
-      providerSecrets:ok l
+      providerSecrets:
         deepseek:
           existingSecret: bifrost-secrets
           key: deepseek-api-key
