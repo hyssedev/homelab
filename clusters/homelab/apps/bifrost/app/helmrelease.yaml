@@ -32,11 +32,11 @@ spec:
           secretKeyRef:
             name: bifrost-secrets
             key: setup-token
-      - name: BIFROST_OPENCODE_VK
+      - name: BIFROST_SHARED_VK
         valueFrom:
           secretKeyRef:
             name: bifrost-secrets
-            key: opencode-vk
+            key: shared-vk
       - name: BIFROST_ADMIN_USERNAME
         valueFrom:
           secretKeyRef:
@@ -64,16 +64,19 @@ spec:
           adminUsername: "env.BIFROST_ADMIN_USERNAME"
           adminPassword: "env.BIFROST_ADMIN_PASSWORD"
         virtualKeys:
-          - id: "vk-opencode"
-            name: "OpenCode"
-            value: "env.BIFROST_OPENCODE_VK"
+          - id: "vk-shared"
+            name: "Shared"
+            value: "env.BIFROST_SHARED_VK"
             allow_all_providers: true
             provider_configs:
               - provider: "deepseek"
                 allowed_models: ["deepseek-v4-pro", "deepseek-flash"]
                 key_ids: ["*"]
+              - provider: "anthropic"
+                allowed_models: ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]
+                key_ids: ["*"]
 
-      providerSecrets:
+      providerSecrets:ok l
         deepseek:
           existingSecret: bifrost-secrets
           key: deepseek-api-key
