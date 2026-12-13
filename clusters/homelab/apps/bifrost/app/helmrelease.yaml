@@ -89,3 +89,9 @@ spec:
               value: "env.DEEPSEEK_API_KEY"
               weight: 1
               models: ["deepseek-v4-pro", "deepseek-flash"]
+        anthropic:
+          keys:
+            - name: subscription-passthrough
+              value: "passthrough-placeholder"
+              weight: 1
+              models: ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]
