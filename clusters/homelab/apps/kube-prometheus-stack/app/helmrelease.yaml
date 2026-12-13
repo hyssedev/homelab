@@ -52,3 +52,17 @@ spec:
 
     grafana:
       adminPassword: change-me
+      dashboardProviders:
+        dashboardproviders.yaml:
+          apiVersion: 1
+          providers:
+            - name: flux
+              folder: Flux
+              type: file
+              disableDeletion: true
+              options:
+                path: /var/lib/grafana/dashboards/flux
+      dashboards:
+        flux:
+          flux-control-plane:
+            url: https://raw.githubusercontent.com/fluxcd/flux2-monitoring-example/7ab65dc8b90f7a6751d88f18bbb4e1bee33bf334/monitoring/configs/dashboards/control-plane.json
