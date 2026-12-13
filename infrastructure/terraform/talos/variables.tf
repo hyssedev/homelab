@@ -114,3 +114,9 @@ variable "subnet_mask" {
   default = "24"
   type = string
 }
+
+variable "data_disk_size" {
+  description = "Size in GB of the second disk on each node, used for local-path storage."
+  default     = 30
+  type        = number
+}

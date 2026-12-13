@@ -19,39 +19,53 @@ locals {
   # Talos installation
   install_image = "factory.talos.dev/installer/${var.talos_image_factory_id}:v${var.talos_version}"
 
-  # All nodes wide config, disables default CNI and kube-proxy, enables kubePrism
-  install_config_patch = yamlencode({
-    machine = {
-      install = {
-        disk  = "/dev/vda"
+  # All nodes wide config, Talos 1.14 multi-document format: install disk and a user volume for local-path storage on the data disk
+  install_config_patch = join("---\n", [
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "UnattendedInstallConfig"
+      installer = {
         image = local.install_image
       }
-
-      features = {
-        kubePrism = {
-          enabled = true
-          port    = 7445
+      provisioning = {
+        diskSelector = {
+          match = "disk.dev_path == \"/dev/vda\""
         }
       }
-    }
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "UserVolumeConfig"
+      name       = "local-path-provisioner"
+      provisioning = {
+        diskSelector = {
+          match = "!system_disk"
+        }
+        minSize = "10GiB"
+      }
+    }),
+  ])
 
-    cluster = {
-      network = {
-        cni = {
-          name = "none"
+  # Control plane config, disables default CNI and kube-proxy, allows scheduling on control planes
+  controlplane_config_patch = join("---\n", [
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeFlannelCNIConfig"
+      "$patch"   = "delete"
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeProxyConfig"
+      enabled    = false
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeNodeConfig"
+      taints = {
+        "node-role.kubernetes.io/control-plane" = {
+          "$patch" = "delete"
         }
       }
-
-      proxy = {
-        disabled = true
-      }
-    }
-  })
-
-  # Control plane config, allow scheduling on control planes
-  controlplane_config_patch = yamlencode({
-    cluster = {
-      allowSchedulingOnControlPlanes = true
-    }
-  })
+    }),
+  ])
 }

@@ -27,6 +27,13 @@ resource "proxmox_virtual_environment_vm" "talos" {
     discard      = "on"
     size         = 20
   }
+  disk {
+    datastore_id = var.vm_datastore_id
+    interface    = "virtio1"
+    iothread     = true
+    discard      = "on"
+    size         = var.data_disk_size
+  }
   initialization {
     datastore_id = var.init_datastore_id
     ip_config {
