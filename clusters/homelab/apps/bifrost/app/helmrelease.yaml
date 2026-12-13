@@ -24,7 +24,9 @@ spec:
 
     storage:
       persistence:
-        enabled: false
+        enabled: true
+        storageClass: local-path
+        size: 5Gi
 
     env:
       - name: BIFROST_SETUP_TOKEN
