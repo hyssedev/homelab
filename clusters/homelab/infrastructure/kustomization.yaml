@@ -8,3 +8,4 @@ resources:
   - ./metrics-server/ks.yaml
   - ./cert-manager/ks.yaml
   - ./cert-manager/config-ks.yaml
+  - ./local-path-provisioner/ks.yaml
