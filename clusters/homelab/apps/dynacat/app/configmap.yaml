@@ -46,7 +46,7 @@ data:
                     title: Spotify Engineering
                   - url: https://stripe.com/blog/feed.rss
                     title: Stripe
-                  - url: https://developers.googleblog.com/feeds/posts/default
+                  - url: https://blog.google/technology/developers/rss/
                     title: Google Developers
                   - url: https://netflixtechblog.com/feed
                     title: Netflix Tech Blog
@@ -118,11 +118,21 @@ data:
                 title: Services
                 sites:
                   - title: DNS
-                    url: http://pihole-web.pihole.svc.cluster.local/
+                    url: https://dns.internal.chrs.ro/admin/
+                    check-url: http://pihole-web.pihole.svc.cluster.local/admin/
                     icon: sh:pi-hole
                   - title: Grafana
-                    url: http://kube-prometheus-stack-grafana.monitoring.svc.cluster.local/
+                    url: https://grafana.internal.chrs.ro/
+                    check-url: http://kube-prometheus-stack-grafana.monitoring.svc.cluster.local/api/health
                     icon: sh:grafana
+                  - title: Bifrost
+                    url: https://bifrost.internal.chrs.ro/
+                    check-url: http://bifrost.bifrost.svc.cluster.local:8080/health
+                    icon: https://raw.githubusercontent.com/maximhq/bifrost/0d4d2cc7f4aec6745aab5e03af8b101bfc0b0c02/docs/favicon.png
+                  - title: Hubble
+                    url: https://hubble.internal.chrs.ro/
+                    check-url: http://hubble-ui.kube-system.svc.cluster.local/
+                    icon: sh:cilium
 
               - type: bookmarks
                 groups:
@@ -146,16 +156,10 @@ data:
                     links:
                       - title: Reddit
                         url: https://www.reddit.com/
-                      - title: Twitter
-                        url: https://twitter.com/
+                      - title: X
+                        url: https://x.com/
                       - title: Instagram
                         url: https://www.instagram.com/
-                  - title: Homelab
-                    links:
-                      - title: DNS
-                        url: http://dns.internal.chrs.ro/
-                      - title: Grafana
-                        url: http://grafana.internal.chrs.ro/
 
     branding:
       custom-footer: |
