@@ -29,6 +29,23 @@ spec:
                 - ALL
           ports:
             - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /api/healthz
+              port: 8080
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
           volumeMounts:
             - name: config
               mountPath: /app/config

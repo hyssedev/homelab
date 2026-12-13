@@ -181,4 +181,5 @@ data:
 
     server:
       proxied: true
+      allow-editing: false
       cache-dir: /app/assets/.cache
