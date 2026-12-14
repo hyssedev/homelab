@@ -21,6 +21,7 @@ variable "node_name" {
 variable "talos_version" {
   description = "Talos version to use."
   type        = string
+  default     = "1.14.6"
 }
 
 variable "talos_image_factory_id" {
@@ -31,6 +32,7 @@ variable "talos_image_factory_id" {
 variable "kubernetes_version" {
   description = "Kubernetes version."
   type        = string
+  default     = "1.37.1"
 }
 
 variable "cluster_name" {

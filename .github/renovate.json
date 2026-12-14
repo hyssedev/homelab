@@ -22,5 +22,31 @@
     "fileMatch": [
       "clusters/.+\\.yaml$"
     ]
-  }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^infrastructure/terraform/talos/variables\\.tf$/"
+      ],
+      "matchStrings": [
+        "variable \"talos_version\" \\{[^}]*?default\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "siderolabs/talos",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^infrastructure/terraform/talos/variables\\.tf$/"
+      ],
+      "matchStrings": [
+        "variable \"kubernetes_version\" \\{[^}]*?default\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "kubernetes/kubernetes",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
+  ]
 }
