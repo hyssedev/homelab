@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: claude
-          image: node:22-bookworm
+          image: node:22.24.0-bookworm
           command:
             - sh
             - -c
