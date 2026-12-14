@@ -14,4 +14,9 @@ spec:
   dependsOn:
     - name: local-path-provisioner
 
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+
   wait: true
