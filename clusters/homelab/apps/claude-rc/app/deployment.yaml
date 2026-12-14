@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: claude-rc
+  namespace: claude-rc
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: claude-rc
+  template:
+    metadata:
+      labels:
+        app: claude-rc
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: claude
+          image: node:22-bookworm
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              npm install -g --prefix "$HOME/.npm-global" "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+              claude="$HOME/.npm-global/bin/claude"
+              until "$claude" auth status >/dev/null 2>&1; do
+                echo "not logged in: kubectl exec -it -n claude-rc deploy/claude-rc -- $claude auth login"
+                sleep 30
+              done
+              exec "$claude" remote-control --name homelab
+          workingDir: /workspace
+          env:
+            - name: HOME
+              value: /home/node
+            - name: CLAUDE_CODE_VERSION
+              value: 2.1.346
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              memory: 2Gi
+          volumeMounts:
+            - name: home
+              mountPath: /home/node
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: home
+          persistentVolumeClaim:
+            claimName: claude-rc-home
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: claude-rc-workspace

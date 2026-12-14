@@ -7,3 +7,4 @@ resources:
   - ./dynacat/ks.yaml
   - ./tailscale/ks.yaml
   - ./bifrost/ks.yaml
+  - ./claude-rc/ks.yaml
