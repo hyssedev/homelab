@@ -40,14 +40,20 @@ variable "cluster_name" {
   type        = string
 }
 
+variable "controlplane_vip" {
+  description = "Shared VIP for the Kubernetes API."
+  type        = string
+}
+
 variable "nodes" {
   description = "List of nodes and their configurations."
   type = list(object({
-    hostname = string
-    ip       = string
-    cores    = number
-    memory   = number
-    role     = string
+    hostname       = string
+    ip             = string
+    cores          = number
+    memory         = number
+    role           = string
+    data_disk_size = optional(number)
   }))
 
   validation {
@@ -83,42 +89,42 @@ variable "nodes" {
 
 variable "iso_datastore_id" {
   description = "Datastore for the downloaded Talos image."
-  default = "local"
-  type = string
+  default     = "local"
+  type        = string
 }
 
 variable "vm_datastore_id" {
   description = "Datastore for the VM disks."
-  default = "tank"
-  type = string
+  default     = "tank"
+  type        = string
 }
 
 variable "init_datastore_id" {
   description = "Datastore for VM cloud-init config."
-  default = "local-lvm"
-  type = string
+  default     = "local-lvm"
+  type        = string
 }
 
 variable "network_bridge" {
   description = "Proxmox bridge the VMs attach to."
-  default = "vmbr0"
-  type = string
+  default     = "vmbr0"
+  type        = string
 }
 
 variable "gateway" {
   description = "Default gateway for VM networking."
-  default = "192.168.1.1"
-  type = string
+  default     = "192.168.1.1"
+  type        = string
 }
 
 variable "subnet_mask" {
   description = "CIDR prefix length (24 for /24)."
-  default = "24"
-  type = string
+  default     = "24"
+  type        = string
 }
 
 variable "data_disk_size" {
-  description = "Size in GB of the second disk on each node, used for local-path storage."
+  description = "Default size in GB of the second disk on each node, used for local-path storage. Overridden per node by nodes[].data_disk_size."
   default     = 30
   type        = number
 }

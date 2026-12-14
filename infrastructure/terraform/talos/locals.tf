@@ -14,7 +14,7 @@ locals {
   node_ips                = [for node in var.nodes : node.ip]
   controlplane_ips        = [for node in values(local.controlplane_nodes) : node.ip]
   primary_control_node_ip = local.controlplane_ips[0]
-  cluster_endpoint        = "https://${local.primary_control_node_ip}:6443"
+  cluster_endpoint        = "https://${var.controlplane_vip}:6443"
 
   # Talos installation
   install_image = "factory.talos.dev/nocloud-installer/${var.talos_image_factory_id}:v${var.talos_version}"

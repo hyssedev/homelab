@@ -32,7 +32,7 @@ resource "proxmox_virtual_environment_vm" "talos" {
     interface    = "virtio1"
     iothread     = true
     discard      = "on"
-    size         = var.data_disk_size
+    size         = coalesce(each.value.data_disk_size, var.data_disk_size)
   }
   initialization {
     datastore_id = var.init_datastore_id
@@ -91,6 +91,25 @@ resource "talos_machine_configuration_apply" "control_machine_config_apply" {
   machine_configuration_input = data.talos_machine_configuration.control_machine_config.machine_configuration
   node                        = each.value.ip
   endpoint                    = each.value.ip
+
+  config_patches = [
+    join("---\n", [
+      yamlencode({
+        apiVersion = "v1alpha1"
+        kind       = "LinkAliasConfig"
+        name       = "uplink"
+        selector = {
+          match = "mac(link.permanent_addr) == \"${lower(proxmox_virtual_environment_vm.talos[each.key].network_device[0].mac_address)}\""
+        }
+      }),
+      yamlencode({
+        apiVersion = "v1alpha1"
+        kind       = "Layer2VIPConfig"
+        name       = var.controlplane_vip
+        link       = "uplink"
+      }),
+    ])
+  ]
 }
 
 data "talos_machine_configuration" "worker_machine_config" {
