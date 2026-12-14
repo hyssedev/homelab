@@ -17,7 +17,7 @@ locals {
   cluster_endpoint        = "https://${local.primary_control_node_ip}:6443"
 
   # Talos installation
-  install_image = "factory.talos.dev/installer/${var.talos_image_factory_id}:v${var.talos_version}"
+  install_image = "factory.talos.dev/nocloud-installer/${var.talos_image_factory_id}:v${var.talos_version}"
 
   # All nodes wide config, Talos 1.14 multi-document format: install disk and a user volume for local-path storage on the data disk
   install_config_patch = join("---\n", [
