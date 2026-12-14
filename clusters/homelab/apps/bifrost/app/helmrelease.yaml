@@ -50,6 +50,14 @@ spec:
             name: bifrost-secrets
             key: admin-password
 
+    serviceMonitor:
+      enabled: true
+      basicAuth:
+        enabled: true
+        existingSecret: bifrost-secrets
+        usernameKey: admin-username
+        passwordKey: admin-password
+
     bifrost:
       encryptionKeySecret:
         name: bifrost-secrets
