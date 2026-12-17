@@ -1,31 +1,36 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "docker:pinDigests"
   ],
   "timezone": "Europe/Bucharest",
   "labels": [
     "dependencies"
   ],
-  "dependencyDashboard": false,
+  "dependencyDashboard": {
+    "enabled": false
+  },
   "prConcurrentLimit": 5,
   "rangeStrategy": "bump",
+  "minimumReleaseAge": "3 days",
   "ignorePaths": [
     "clusters/**/flux-system/**"
   ],
   "kubernetes": {
-    "fileMatch": [
-      "clusters/.+\\.yaml$"
+    "managerFilePatterns": [
+      "/clusters/.+\\.yaml$/"
     ]
   },
   "helm-values": {
-    "fileMatch": [
-      "clusters/.+\\.yaml$"
+    "managerFilePatterns": [
+      "/clusters/.+\\.yaml$/"
     ]
   },
   "customManagers": [
     {
       "customType": "regex",
+      "description": "Track the Talos version default in the talos terraform module",
       "managerFilePatterns": [
         "/^infrastructure/terraform/talos/variables\\.tf$/"
       ],
@@ -38,6 +43,7 @@
     },
     {
       "customType": "regex",
+      "description": "Track the Kubernetes version default in the talos terraform module",
       "managerFilePatterns": [
         "/^infrastructure/terraform/talos/variables\\.tf$/"
       ],
@@ -47,6 +53,60 @@
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "kubernetes/kubernetes",
       "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "Track the Cilium chart version default in the cilium terraform module",
+      "managerFilePatterns": [
+        "/^infrastructure/terraform/cilium/variables\\.tf$/"
+      ],
+      "matchStrings": [
+        "variable \"cilium_version\" \\{[^}]*?default\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "helm",
+      "depNameTemplate": "cilium",
+      "registryUrlTemplate": "https://helm.cilium.io/"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Keep the Terraform bootstrap and the Flux HelmRelease on the same Cilium version",
+      "matchDepNames": [
+        "cilium"
+      ],
+      "groupName": "cilium"
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "addLabels": [
+        "type/major"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "addLabels": [
+        "type/minor"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "addLabels": [
+        "type/patch"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "addLabels": [
+        "type/digest"
+      ]
     }
   ]
 }
