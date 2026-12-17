@@ -1,5 +1,5 @@
 ---
-exclude: ^clusters/homelab/(flux-system/|apps/bifrost/app/secret\.yaml$|apps/tailscale/app/auth-secret\.yaml$|infrastructure/cert-manager/config/(cloudflare-api-token-secret|clusterissuer)\.yaml$)
+exclude: ^clusters/homelab/flux-system/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -17,6 +17,7 @@ repos:
     hooks:
       - id: yamllint
         args: [--config-file, .yamllint.yaml]
+        exclude: &sops-files (^|/)([^/]*-)?secret\.yaml$
 
   - repo: local
     hooks:
@@ -32,3 +33,4 @@ repos:
         language: node
         additional_dependencies: [prettier@3.10.3]
         types_or: [yaml, json, markdown]
+        exclude: *sops-files
