@@ -9,3 +9,4 @@ resources:
   - ./cert-manager/ks.yaml
   - ./cert-manager/config-ks.yaml
   - ./local-path-provisioner/ks.yaml
+  - ./notifications/ks.yaml
