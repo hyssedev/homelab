@@ -33,11 +33,11 @@ At the bottom of this page is the bringup process that I follow for this cluster
 
 My HomeLab is a single Proxmox host, and the whole cluster runs as VMs on it. Right now that is an i7-4770 with 32GB of RAM, but sometimes it's a dedicated server instead.
 
-| Device                         | Count | OS Disk Size | Data Disk Size | RAM | CPU     | Operating System |
-| ------------------------------ | ----- | ------------ | -------------- | --- | ------- | ---------------- |
+| Device                         | Count | OS Disk Size | Data Disk Size | RAM  | CPU     | Operating System |
+| ------------------------------ | ----- | ------------ | -------------- | ---- | ------- | ---------------- |
 | Proxmox host (i7-4770, 32GB)   | 1     |              |                | 32GB | 4c/8t   | Proxmox VE       |
-| Talos VM (control-plane nodes) | 3     | 20GB         | 50GB           | 4GB | 2 cores | Talos            |
-| Talos VM (worker nodes)        | 3     | 20GB         | 100GB          | 5GB | 3 cores | Talos            |
+| Talos VM (control-plane nodes) | 3     | 20GB         | 50GB           | 4GB  | 2 cores | Talos            |
+| Talos VM (worker nodes)        | 3     | 20GB         | 100GB          | 5GB  | 3 cores | Talos            |
 
 The VM sizes come from `infrastructure/terraform/talos/variables.auto.tfvars` and change whenever the hardware does. The control planes are schedulable, so they run workloads as well.
 

@@ -14,11 +14,11 @@ This is everything needed to go from a bare Proxmox host to a cluster running Fl
 
 The modules live in `infrastructure/terraform` and are applied in order, each with its own local state:
 
-| Module   | What it does                                                                                  |
-| -------- | --------------------------------------------------------------------------------------------- |
+| Module   | What it does                                                                                               |
+| -------- | ---------------------------------------------------------------------------------------------------------- |
 | `talos`  | Creates the Proxmox VMs, installs Talos and bootstraps Kubernetes. Outputs the kubeconfig and talosconfig. |
-| `cilium` | Installs the Gateway API CRDs and Cilium, so the nodes become ready.                           |
-| `flux`   | Bootstraps Flux against this repo and creates the SOPS age secret.                             |
+| `cilium` | Installs the Gateway API CRDs and Cilium, so the nodes become ready.                                       |
+| `flux`   | Bootstraps Flux against this repo and creates the SOPS age secret.                                         |
 
 ## Requirements
 

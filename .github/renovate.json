@@ -1,42 +1,27 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    "docker:pinDigests"
-  ],
+  "extends": ["config:recommended", "docker:pinDigests"],
   "timezone": "Europe/Bucharest",
-  "labels": [
-    "dependencies"
-  ],
+  "labels": ["dependencies"],
   "dependencyDashboard": {
     "enabled": false
   },
   "prConcurrentLimit": 5,
   "rangeStrategy": "bump",
   "minimumReleaseAge": "3 days",
-  "ignorePaths": [
-    "clusters/**/flux-system/**"
-  ],
+  "ignorePaths": ["clusters/**/flux-system/**"],
   "kubernetes": {
-    "managerFilePatterns": [
-      "/clusters/.+\\.yaml$/"
-    ]
+    "managerFilePatterns": ["/clusters/.+\\.yaml$/"]
   },
   "helm-values": {
-    "managerFilePatterns": [
-      "/clusters/.+\\.yaml$/"
-    ]
+    "managerFilePatterns": ["/clusters/.+\\.yaml$/"]
   },
   "customManagers": [
     {
       "customType": "regex",
       "description": "Track the Talos version default in the talos terraform module",
-      "managerFilePatterns": [
-        "/^infrastructure/terraform/talos/variables\\.tf$/"
-      ],
-      "matchStrings": [
-        "variable \"talos_version\" \\{[^}]*?default\\s*=\\s*\"(?<currentValue>[^\"]+)\""
-      ],
+      "managerFilePatterns": ["/^infrastructure/terraform/talos/variables\\.tf$/"],
+      "matchStrings": ["variable \"talos_version\" \\{[^}]*?default\\s*=\\s*\"(?<currentValue>[^\"]+)\""],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "siderolabs/talos",
       "extractVersionTemplate": "^v(?<version>.+)$"
@@ -44,12 +29,8 @@
     {
       "customType": "regex",
       "description": "Track the Kubernetes version default in the talos terraform module",
-      "managerFilePatterns": [
-        "/^infrastructure/terraform/talos/variables\\.tf$/"
-      ],
-      "matchStrings": [
-        "variable \"kubernetes_version\" \\{[^}]*?default\\s*=\\s*\"(?<currentValue>[^\"]+)\""
-      ],
+      "managerFilePatterns": ["/^infrastructure/terraform/talos/variables\\.tf$/"],
+      "matchStrings": ["variable \"kubernetes_version\" \\{[^}]*?default\\s*=\\s*\"(?<currentValue>[^\"]+)\""],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "kubernetes/kubernetes",
       "extractVersionTemplate": "^v(?<version>.+)$"
@@ -57,12 +38,8 @@
     {
       "customType": "regex",
       "description": "Track the Cilium chart version default in the cilium terraform module",
-      "managerFilePatterns": [
-        "/^infrastructure/terraform/cilium/variables\\.tf$/"
-      ],
-      "matchStrings": [
-        "variable \"cilium_version\" \\{[^}]*?default\\s*=\\s*\"(?<currentValue>[^\"]+)\""
-      ],
+      "managerFilePatterns": ["/^infrastructure/terraform/cilium/variables\\.tf$/"],
+      "matchStrings": ["variable \"cilium_version\" \\{[^}]*?default\\s*=\\s*\"(?<currentValue>[^\"]+)\""],
       "datasourceTemplate": "helm",
       "depNameTemplate": "cilium",
       "registryUrlTemplate": "https://helm.cilium.io/"
@@ -71,42 +48,24 @@
   "packageRules": [
     {
       "description": "Keep the Terraform bootstrap and the Flux HelmRelease on the same Cilium version",
-      "matchDepNames": [
-        "cilium"
-      ],
+      "matchDepNames": ["cilium"],
       "groupName": "cilium"
     },
     {
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "addLabels": [
-        "type/major"
-      ]
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["type/major"]
     },
     {
-      "matchUpdateTypes": [
-        "minor"
-      ],
-      "addLabels": [
-        "type/minor"
-      ]
+      "matchUpdateTypes": ["minor"],
+      "addLabels": ["type/minor"]
     },
     {
-      "matchUpdateTypes": [
-        "patch"
-      ],
-      "addLabels": [
-        "type/patch"
-      ]
+      "matchUpdateTypes": ["patch"],
+      "addLabels": ["type/patch"]
     },
     {
-      "matchUpdateTypes": [
-        "digest"
-      ],
-      "addLabels": [
-        "type/digest"
-      ]
+      "matchUpdateTypes": ["digest"],
+      "addLabels": ["type/digest"]
     }
   ]
 }
