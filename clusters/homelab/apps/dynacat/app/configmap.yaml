@@ -46,6 +46,8 @@ data:
                     title: Spotify Engineering
                   - url: https://stripe.com/blog/feed.rss
                     title: Stripe
+                  - url: https://shopify.engineering/blog.atom
+                    title: Shopify Engineering
                   - url: https://blog.google/technology/developers/rss/
                     title: Google Developers
                   - url: https://netflixtechblog.com/feed
