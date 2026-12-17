@@ -64,7 +64,7 @@
       "addLabels": ["type/patch"]
     },
     {
-      "matchUpdateTypes": ["digest"],
+      "matchUpdateTypes": ["digest", "pin", "pinDigest"],
       "addLabels": ["type/digest"]
     }
   ]
