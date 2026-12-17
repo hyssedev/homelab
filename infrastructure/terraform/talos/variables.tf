@@ -32,7 +32,7 @@ variable "talos_image_factory_id" {
 variable "kubernetes_version" {
   description = "Kubernetes version."
   type        = string
-  default     = "1.37.4"
+  default     = "1.38.0"
 }
 
 variable "cluster_name" {
