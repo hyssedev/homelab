@@ -1,7 +1,7 @@
 variable "cilium_version" {
   description = "Cilium version."
   type        = string
-  default     = "1.20.5"
+  default     = "1.20.6"
 }
 
 variable "kubeconfig_path" {
