@@ -21,7 +21,7 @@ variable "node_name" {
 variable "talos_version" {
   description = "Talos version to use."
   type        = string
-  default     = "1.14.8"
+  default     = "1.15.0"
 }
 
 variable "talos_image_factory_id" {
